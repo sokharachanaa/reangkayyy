@@ -13,21 +13,21 @@
 
 <style>
 :root{
-  --bg-gradient:linear-gradient(180deg,#ffffff 0%,#ffffff 100%);
-  --bg-solid:#ffffff;
+  --bg-gradient:radial-gradient(120% 55% at 15% -8%,#C3D2FF 0%,rgba(195,210,255,0) 62%),radial-gradient(90% 45% at 100% 0%,#D9E2FF 0%,rgba(217,226,255,0) 60%),#F4F7FF;
+  --bg-solid:#F1F5FF;
   --surface:#FFFFFF; --surface-card:#FFFFFF;
   --ink-dark:#0D233A; --ink-soft:#4A607A; --ink-faint:#8FA3BB;
-  --border:#D3E6F7;
-  --primary-accent:#3E8EE0;
-  --primary-btn:linear-gradient(180deg,#62A2EE 0%,#2E74C9 100%);
-  --primary-tint:#DCEAFB;
+  --border:#E3E9F8;
+  --primary-accent:#2F5FE3;
+  --primary-btn:linear-gradient(180deg,#3F6EF5 0%,#2A56DB 100%);
+  --primary-tint:#E3EAFF;
   --pink:#F472B6; --pink-tint:#FCE7F3;
   --female:#FCE7F3; --female-dark:#DB2777;
   --male:#E0F2FE; --male-dark:#0284C7;
   --green:#DCFCE7; --green-dark:#16A34A;
   --gold:#FEF3C7; --gold-dark:#D97706;
   --red:#FEE2E2; --red-dark:#DC2626;
-  --radius-sm:16px; --radius:24px; --radius-lg:36px;
+  --radius-sm:20px; --radius:28px; --radius-lg:40px;
   --shadow-sm:0 4px 16px rgba(13,35,58,.06);
   --shadow-md:0 12px 32px rgba(13,35,58,.1);
   --font-display:'Kantumruy Pro',sans-serif;
@@ -285,6 +285,105 @@ body{text-rendering:optimizeLegibility;}
 .reco-card{scroll-snap-align:start;}
 .progress{border-radius:999px;overflow:hidden;}
 .cycle-day:hover{transform:scale(1.08);}
+/* ================= REFERENCE-STYLE UI: soft blue, big radius, glass nav ================= */
+body{padding-bottom:128px;letter-spacing:0;}
+h1,h2,h3,h4,h5,h6{letter-spacing:-.01em;}
+.container{padding-left:18px;padding-right:18px;}
+
+/* cards: one consistent look */
+.card-r{border:1px solid rgba(47,95,227,.08);border-radius:28px;padding:20px;box-shadow:0 10px 30px rgba(47,95,227,.07);}
+.card-r.p-3{padding:18px !important;}
+.card-r:hover{box-shadow:0 16px 40px rgba(47,95,227,.13);}
+.hero-card{background:linear-gradient(145deg,#3A6BF4,#2150D8) !important;color:#fff;position:relative;overflow:hidden;border:0;border-radius:32px;box-shadow:0 18px 40px rgba(47,95,227,.35);}
+.hero-card::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.38),rgba(255,255,255,0) 70%);pointer-events:none;}
+.hero-card>*{position:relative;z-index:1;}
+.card-tint{background:linear-gradient(160deg,#BCCBFF,#DDE6FF) !important;border-color:transparent !important;}
+.card-stripe{background:repeating-linear-gradient(135deg,#E6ECFF 0 9px,#F4F7FF 9px 18px) !important;border-color:transparent !important;}
+.row .card-r.text-center>i.fa-2x{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--primary-tint);font-size:1.4rem !important;margin:0 auto 12px !important;}
+.row .card-r.text-center h6{font-size:.92rem;}
+.app-logo-badge{background:var(--primary-accent);box-shadow:0 8px 20px rgba(47,95,227,.28);}
+.app-logo-badge.sm{border-radius:16px;}
+.path-icon{border-radius:50%;background:#EDF1FF;}
+.doctor-photo{border-radius:20px;}
+
+/* top bar */
+.topnav{background:transparent;backdrop-filter:none;border:0;box-shadow:none;padding:14px 0 6px;}
+.topnav .app-logo-badge.sm{border-radius:50%;width:44px;height:44px;box-shadow:0 6px 18px rgba(47,95,227,.18);}
+#themeToggleBtn{width:44px !important;height:44px !important;background:#fff;border:0;box-shadow:0 6px 18px rgba(47,95,227,.15);color:var(--ink-dark);}
+#navAvatar{width:44px;height:44px;object-fit:cover;border:3px solid #fff !important;box-shadow:0 6px 18px rgba(47,95,227,.18);}
+
+/* floating glass bottom nav with round buttons */
+.bottomnav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);width:min(92vw,420px);padding:8px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(176,194,250,.6));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 40px rgba(47,95,227,.25);}
+.bn-items{max-width:none;gap:6px;justify-content:space-between;}
+.bn-item{position:relative;width:56px;height:56px;min-width:0;padding:0;border-radius:50%;background:rgba(110,134,205,.38);color:#fff;justify-content:center;gap:0;}
+.bn-item i{font-size:1.25rem;}
+.bn-item span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.bn-item.active{background:#0B0F1A;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.3);}
+html.a11y-bigbtn .bn-item{width:64px;height:64px;min-height:64px;padding:0;}
+.toast-r{bottom:112px;}
+.a11y-fab{bottom:112px;}
+.a11y-panel{bottom:184px;max-height:calc(100vh - 220px);}
+
+/* buttons: flat blue pills */
+.btn-cute{min-height:54px;border-radius:999px;box-shadow:0 12px 26px rgba(47,95,227,.32);}
+.btn-cute:hover{box-shadow:0 16px 30px rgba(47,95,227,.4);}
+.btn{border-radius:999px;font-weight:700;padding:.55rem 1.1rem;}
+.btn-primary{background:var(--primary-accent);border-color:var(--primary-accent);}
+.btn-primary:hover{background:#2551CC;border-color:#2551CC;}
+.btn-outline-primary{color:var(--primary-accent);border:1.5px solid rgba(47,95,227,.3);background:#fff;}
+.btn-outline-primary:hover{background:var(--primary-accent);border-color:var(--primary-accent);color:#fff;}
+.btn-outline-secondary,.btn-outline-dark{color:var(--ink-dark);border:1.5px solid #D9E1F8;background:#fff;}
+.btn-outline-secondary:hover,.btn-outline-dark:hover{background:#EDF1FF;color:var(--ink-dark);border-color:#BCC9F5;}
+.btn-social{border:1.5px solid #E1E7F8;background:rgba(255,255,255,.85);min-height:54px;}
+.help-toggle{border-radius:999px;}
+
+/* tabs, progress, badges */
+.nav-pills .nav-link{background:#EEF2FF;color:var(--ink-soft);border-radius:999px;padding:.55rem 1.1rem;}
+.nav-pills .nav-link.active{background:var(--primary-accent);color:#fff;}
+.progress{background:#E3EAFF;height:12px !important;border-radius:999px;}
+.progress-bar.bg-warning{background:linear-gradient(90deg,#F8C14A,#F59E0B) !important;color:#4A2E00;font-weight:700;font-size:.72rem;}
+.badge{border-radius:999px;font-weight:700;padding:.5em .85em;}
+.badge.bg-secondary{background:#E3EAFF !important;color:var(--primary-accent);}
+.ai-pill{background:#E3EAFF;}
+
+/* inputs */
+.form-control-r,.form-control{border:1.5px solid #DDE5FA;border-radius:20px;background:#fff;min-height:52px;padding:12px 18px;}
+.form-control-r:focus,.form-control:focus{border-color:var(--primary-accent);box-shadow:0 0 0 4px rgba(47,95,227,.14);}
+textarea.form-control-r{min-height:90px;}
+.input-group{background:#E3EAFF;border-radius:999px;padding:6px;flex-wrap:nowrap;}
+.input-group .form-control{border:0;background:transparent;box-shadow:none;border-radius:999px !important;}
+.input-group .btn{border-radius:999px !important;min-width:72px;}
+
+/* choice buttons: same pill/rounded style everywhere */
+.ob-option,.quiz-opt-btn,.lgbtq-opt-btn,.slot-chip,.topic-tile,.chip-r{border:1.5px solid #E1E7F8;background:rgba(255,255,255,.8);}
+.ob-option,.slot-chip,.chip-r{border-radius:999px;}
+.quiz-opt-btn,.lgbtq-opt-btn{border-radius:24px;text-align:center;}
+.topic-tile{border-radius:24px;}
+.ob-option:hover,.quiz-opt-btn:hover,.lgbtq-opt-btn:hover,.topic-tile:hover,.chip-r:hover{border-color:#BFCDFB;background:#fff;}
+.ob-option.selected,.topic-tile.active{background:#BFCDFB;border-color:#BFCDFB;box-shadow:none;}
+.path-step{border:1.5px solid #E6ECFB;border-radius:24px;background:#fff;}
+.mode-tab,.lb-tab{border-radius:999px;}
+.lb-tabs{background:#EAEFFF;}
+.leaderboard-row.you{background:#E3EAFF;}
+.privacy-note,.howto-card{border-radius:20px;}
+
+/* chat */
+.chat-bubble{border-radius:20px;box-shadow:none;}
+.chat-bubble.bot{background:#E3EAFF;border-top-left-radius:6px;}
+.chat-bubble.me{border-top-right-radius:6px;}
+#generalAiChat,#assessmentChat{background:#F1F5FF;border-radius:24px;padding:14px;}
+
+/* dark mode fixes for the new look */
+[data-theme="dark"] .card-r{border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.25);}
+[data-theme="dark"] .ob-option,[data-theme="dark"] .quiz-opt-btn,[data-theme="dark"] .lgbtq-opt-btn,[data-theme="dark"] .slot-chip,[data-theme="dark"] .topic-tile,[data-theme="dark"] .chip-r,[data-theme="dark"] .btn-social,[data-theme="dark"] .path-step{background:rgba(255,255,255,.06);border-color:#2A415C;color:#fff;}
+[data-theme="dark"] .form-control-r,[data-theme="dark"] .form-control{background:#142438;border-color:#2A415C;color:#fff;}
+[data-theme="dark"] .input-group{background:#1E3A5F;}
+[data-theme="dark"] .btn-outline-primary,[data-theme="dark"] .btn-outline-secondary,[data-theme="dark"] .btn-outline-dark,[data-theme="dark"] #themeToggleBtn{background:#142438;color:#fff;border-color:#2A415C;}
+[data-theme="dark"] #generalAiChat,[data-theme="dark"] #assessmentChat{background:#0F1D2E;}
+[data-theme="dark"] .chat-bubble.bot,[data-theme="dark"] .nav-pills .nav-link,[data-theme="dark"] .lb-tabs{background:#1E3A5F;color:#fff;}
+[data-theme="dark"] .nav-pills .nav-link.active{background:var(--primary-accent);}
+[data-theme="dark"] .card-tint,[data-theme="dark"] .card-stripe{background:#1E3A5F !important;}
+[data-theme="dark"] .bottomnav{background:linear-gradient(135deg,rgba(20,36,56,.85),rgba(30,58,95,.8));border-color:rgba(255,255,255,.1);}
 </style>
 </head>
 <body>
@@ -306,7 +405,7 @@ body{text-rendering:optimizeLegibility;}
     <h1 class="fw-bold display-6 mb-2 wordmark slide-up" style="animation-delay:.1s;">រាងកាយ (REANGKAY)</h1>
     <p class="text-muted fs-6 mb-4 slide-up" style="max-width:320px;animation-delay:.2s;">ដឹងពីរាងកាយ សម្រាប់អនាគតដ៏ល្អប្រសើររបស់អ្នក — លំហសុវត្ថិភាពសម្រាប់អប់រំសុខភាពវ័យជំទង់</p>
     <div class="my-2 slide-up" style="animation-delay:.3s;">
-      <img src="images/ReangKay_Mascot.png" id="welcomeMascotImg" class="mascot-svg" alt="A cheerful white cartoon medical mascot smiles, wearing a green-and-blue capsule-shaped hat and a blue shield with a white cross on its chest. It raises one hand in a friendly wave and gives a thumbs-up with the other, standing alone against a plain background. No text is visible.">
+      <img src="images/ReangKay_Mascot.png" id="welcomeMascotImg" class="mascot-svg" alt="REANGKAY mascot">
     </div>
     <button class="btn-cute ripple mt-3 slide-up" style="animation-delay:.4s;" onclick="switchView('value-prop')">ចាប់ផ្តើម <i class="fa-solid fa-arrow-right"></i></button>
   </div>
@@ -456,7 +555,7 @@ body{text-rendering:optimizeLegibility;}
     </div>
     <div class="d-flex align-items-center gap-2">
       <button class="btn btn-sm btn-outline-secondary rounded-circle" id="themeToggleBtn" style="width:36px;height:36px;" aria-label="ប្តូរម៉ូតងងឹត/ភ្លឺ"><i class="fa-solid fa-moon"></i></button>
-      <img src="https://i.pravatar.cc/80?img=32" class="rounded-circle border" id="navAvatar" width="36" height="36" alt="Profile">
+      <img src="images/profile.jpg" class="rounded-circle border" id="navAvatar" width="36" height="36" alt="Profile">
     </div>
   </div>
 </header>
@@ -465,7 +564,7 @@ body{text-rendering:optimizeLegibility;}
 
   <!-- HOME -->
   <section class="view" id="view-home">
-    <div class="card-r border-0 mb-3" style="background:linear-gradient(135deg,#4D8CD8,#7C4DD8);">
+    <div class="card-r hero-card border-0 mb-3">
       <div class="d-flex justify-content-between align-items-center">
         <div>
           <p class="mb-0 opacity-75 small text-white">សួស្តី!</p>
@@ -498,16 +597,16 @@ body{text-rendering:optimizeLegibility;}
 
     <div class="row g-3 mb-3">
       <div class="col-12 col-md-6">
-        <div class="card-r p-3 h-100 cursor-pointer" style="margin-bottom:0;background:linear-gradient(135deg,#FCE7F3,#FFFFFF);" onclick="switchView('appointments')">
+        <div class="card-r card-tint p-3 h-100 cursor-pointer" style="margin-bottom:0;" onclick="switchView('appointments')">
           <div class="d-flex align-items-center gap-3">
-            <img src="https://i.pravatar.cc/100?img=47" class="doctor-photo" alt="Doctor">
+            <img src="images/doctor.jpg" class="doctor-photo" alt="Doctor">
             <div class="flex-grow-1"><span class="badge mb-1" style="background:var(--female);color:var(--female-dark);font-size:.65rem;">ថ្មី</span><h6 class="fw-bold mb-0">កក់ការពិគ្រោះជាមួយអ្នកឯកទេស</h6><span class="small text-muted">ទំនេរថ្ងៃនេះ · ឥតគិតថ្លៃពិគ្រោះលើកទី ១</span></div>
             <i class="fa-solid fa-chevron-right text-muted"></i>
           </div>
         </div>
       </div>
       <div class="col-12 col-md-6">
-        <div class="card-r p-3 h-100 cursor-pointer" style="margin-bottom:0;background:linear-gradient(135deg,#E0F2FE,#FFFFFF);" onclick="switchView('hospitals')">
+        <div class="card-r card-stripe p-3 h-100 cursor-pointer" style="margin-bottom:0;" onclick="switchView('hospitals')">
           <div class="d-flex align-items-center gap-3">
             <div class="app-logo-badge sm" style="background:var(--male-dark);"><i class="fa-solid fa-hospital"></i></div>
             <div class="flex-grow-1"><span class="badge mb-1" style="background:var(--male);color:var(--male-dark);font-size:.65rem;">ជិតអ្នកបំផុត</span><h6 class="fw-bold mb-0">មន្ទីរពេទ្យ​ដៃគូនៅជិតអ្នក</h6><span class="small text-muted">1.2 គម · បើក ២៤/៧</span></div>
@@ -845,7 +944,14 @@ var LOGO_IMG_HTML = '<img src="' + LOGO_DATA_URI + '" alt="REANGKAY logo" style=
   if(el){ el.innerHTML = LOGO_IMG_HTML; el.style.background = '#fff'; el.style.padding = '8px'; el.style.boxShadow = '0 6px 16px rgba(13,35,58,.14)'; }
 });
 var welcomeMascotEl = document.getElementById('welcomeMascotImg');
-if(welcomeMascotEl) welcomeMascotEl.src = MASCOT_DATA_URI;
+if(welcomeMascotEl){
+  welcomeMascotEl.src = MASCOT_DATA_URI;
+  welcomeMascotEl.onerror = function(){
+    this.onerror = null;
+    this.src = LOGO_DATA_URI;
+    this.alt = 'REANGKAY logo mascot';
+  };
+}
 
 /* ---------------- state ---------------- */
 var state = { name:'មិត្ត', age:null, gender:'female', lgbtq:false, xp:450, streak:7, assessAnswer:null, guest:false };
